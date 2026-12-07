@@ -6,7 +6,7 @@
     nodejs
 
     # nix dev
-    nixd
     nil
+    alejandra
   ];
 }
