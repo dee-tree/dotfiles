@@ -27,7 +27,7 @@ return {
       sitter.setup()
 
       local parsers = {
-          'dap_repl', -- for highlighting in dap (debug) REPL 
+          'dap_repl', -- for highlighting in dap (debug) REPL
           'bash',
           'cmake',
           'comment',
@@ -35,7 +35,6 @@ return {
           'diff',
           'git_config',
           'git_rebase',
-          'gitcommit',
           'gitignore',
           'html',
           'gpg',
