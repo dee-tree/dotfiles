@@ -2,6 +2,7 @@
   config,
   pkgs,
   cfg,
+  lib,
   ...
 }:
 let
@@ -27,6 +28,17 @@ in
     packages = with pkgs; [
       bws
     ];
+
+    programs.bash = {
+      enable = true;
+      initExtra = ''
+        if [[ $- == *i* && -z "''${BASH_EXECUTION_STRING}" \
+              && $(${pkgs.procps}/bin/ps --no-header --pid=$PPID --format=comm) != "fish" ]]; then
+          shopt -q login_shell && LOGIN_OPTION="--login" || LOGIN_OPTION=""
+          exec ${lib.getExe pkgs.fish} $LOGIN_OPTION
+        fi
+      '';
+    };
   };
 
 }
