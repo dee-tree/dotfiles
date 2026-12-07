@@ -93,7 +93,22 @@
 
   "languages": {
     "Nix": {
-      "tab_size": 2
+      "tab_size": 2,
+      "formatter": {
+        "external": {
+          "command": "alejandra",
+          "arguments": ["--quiet", "--"],
+        },
+      },
+    },
+  },
+  "lsp": {
+    "nil": {
+      "initialization_options": {
+        "formatting": {
+          "command": ["alejandra", "--quiet", "--"]
+        }
+      }
     }
-  }
+  },
 }
