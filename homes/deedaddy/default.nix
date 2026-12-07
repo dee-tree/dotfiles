@@ -26,18 +26,4 @@ in {
       bws
     ];
   };
-  programs.bash = {
-    enable = true;
-    # on login shell, bashrc is not always called. Profile is
-    profileExtra = ''
-        [[ -f ~/.bashrc ]] && . ~/.bashrc
-      '';
-    initExtra = ''
-      if [[ $- == *i* && -z "''${BASH_EXECUTION_STRING}" \
-            && $(${pkgs.procps}/bin/ps --no-header --pid=$PPID --format=comm) != "fish" ]]; then
-        shopt -q login_shell && LOGIN_OPTION="--login" || LOGIN_OPTION=""
-        exec ${lib.getExe pkgs.fish} $LOGIN_OPTION
-      fi
-    '';
-  };
 }
