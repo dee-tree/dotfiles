@@ -39,6 +39,13 @@
             ];
             extraSpecialArgs = cfg;
           };
+          "deetree@deedaddy" = home-manager.lib.homeManagerConfiguration {
+            inherit pkgs;
+            modules = [
+              homes/deedaddy
+            ];
+            extraSpecialArgs = cfg;
+          };
           "dee@deelime" = home-manager.lib.homeManagerConfiguration {
             inherit pkgs;
             modules = [
